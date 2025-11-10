@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Deepak 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: "Courier New", monospace;
+            color: red;
+        }
+
+        /* Background spider-man wallpapers */
+        #background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 2s ease-in-out;
+            opacity: 0;
+        }
+
+        #background.show {
+            opacity: 1;
+        }
+
+        button {
+            background: none;
+            border: 3px solid red;
+            color: red;
+            font-size: 2rem;
+            padding: 15px 40px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: red;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        h1,
+        h2 {
+            text-shadow: 0 0 20px red;
+            opacity: 0;
+            transition: opacity 2s ease;
+            text-align: center;
+        }
+
+        h1.show,
+        h2.show {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 30px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #ffcccb;
+            margin-top: 20px;
+            max-width: 80%;
+        }
+
+        img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 0 30px red;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+        }
+
+        img.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="background"></div>
+
+    <button id="startBtn">CLICK TO SURPRISE</button>
+    <h1 id="message">🎉 HAPPY BIRTHDAY DEEPAK 🎉</h1>
+    <img id="photo" src="" alt="Deepak" />
+    <h2 id="quote"></h2>
+
+    <!-- Spider-Man music -->
+    <audio id="spideyMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <!-- Birthday song -->
+    <audio id="birthdaySong" src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav"></audio>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const message = document.getElementById("message");
+        const quote = document.getElementById("quote");
+        const photo = document.getElementById("photo");
+        const spideyMusic = document.getElementById("spideyMusic");
+        const birthdaySong = document.getElementById("birthdaySong");
+        const background = document.getElementById("background");
+
+        const photos = [
+            "deepak3.jpg",
+            "deepak6.jpg",
+            "deepak7.jpg",
+            "deepak8.jpg",
+            "deepak9.jpg",
+            "deepak.jpg"
+        ];
+
+        const spidermanWallpapers = [
+            "https://wallpapercave.com/wp/wp4422959.jpg",
+            "https://wallpapercave.com/wp/wp7422128.jpg",
+            "https://wallpapercave.com/wp/wp9229170.jpg",
+            "https://wallpapercave.com/wp/wp7383244.jpg",
+            "https://wallpapercave.com/wp/wp10269326.jpg"
+        ];
+
+        const birthdayQuote =
+            "🕷️ May your day swing high with happiness, power, and friendship — just like Spider-Man saving the city with a smile! 🎂";
+
+        let wallpaperIndex = 0;
+
+        startBtn.addEventListener("click", () => {
+            startBtn.style.display = "none";
+            spideyMusic.play();
+            message.classList.add("show");
+
+            cycleBackground();
+            let index = 0;
+            setTimeout(() => {
+                showPhoto(index);
+            }, 1500);
+        });
+
+        function cycleBackground() {
+            background.style.backgroundImage = `url('${spidermanWallpapers[wallpaperIndex]}')`;
+            background.classList.add("show");
+
+            setInterval(() => {
+                wallpaperIndex = (wallpaperIndex + 1) % spidermanWallpapers.length;
+                background.classList.remove("show");
+                setTimeout(() => {
+                    background.style.backgroundImage = `url('${spidermanWallpapers[wallpaperIndex]}')`;
+                    background.classList.add("show");
+                }, 2000);
+            }, 5000);
+        }
+
+        function showPhoto(i) {
+            if (i >= photos.length) {
+                endSequence();
+                return;
+            }
+
+            photo.src = photos[i];
+            photo.classList.add("show");
+
+            if (i === photos.length - 1) return;
+
+            setTimeout(() => {
+                photo.classList.remove("show");
+                setTimeout(() => showPhoto(i + 1), 500);
+            }, 3000);
+        }
+
+        function endSequence() {
+            setTimeout(() => {
+                message.classList.remove("show");
+                spideyMusic.pause();
+                birthdaySong.play();
+                quote.innerText = birthdayQuote;
+                quote.classList.add("show");
+            }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>
